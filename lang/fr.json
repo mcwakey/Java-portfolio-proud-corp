@@ -34,6 +34,9 @@
 
     "Search title": "Rechercher un titre",
     "All types": "Tous les types",
+    "Song": "Chanson",
+    "Album": "Album",
+    "Project": "Projet",
     "Songs": "Chansons",
     "Albums": "Albums",
     "Projects": "Projets",
@@ -57,6 +60,7 @@
     "Subject": "Objet",
     "Message": "Message",
     "Send Message": "Envoyer le message",
+    "Thank you. Your message has been sent.": "Merci. Votre message a été envoyé.",
 
     "Video coming soon": "Vidéo bientôt disponible",
     "News updates will appear here.": "Les actualités apparaîtront ici.",

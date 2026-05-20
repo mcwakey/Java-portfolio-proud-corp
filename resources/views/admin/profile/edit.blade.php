@@ -24,6 +24,26 @@
                     @error($field) <span class="text-xs text-red-600">{{ $message }}</span> @enderror
                 </label>
             @endforeach
+            <div class="border-t border-neutral-200 pt-5 lg:col-span-2">
+                <h2 class="text-lg font-black">French translations</h2>
+                <p class="mt-1 text-sm text-neutral-500">Leave a French field empty to show the English value.</p>
+            </div>
+            @foreach ([['name_fr', 'Artist name (French)'], ['artistic_identity_fr', 'Artistic identity (French)'], ['artistic_style_fr', 'Artistic style (French)'], ['visual_identity_fr', 'Visual identity (French)']] as [$field, $label])
+                <label class="grid gap-2 text-sm font-bold">{{ $label }}
+                    <input name="{{ $field }}" value="{{ old($field, $profile->{$field}) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+                    @error($field) <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+                </label>
+            @endforeach
+            <label class="grid gap-2 text-sm font-bold lg:col-span-2">Short intro (French)
+                <textarea name="intro_fr" rows="3" class="rounded-lg border border-neutral-300 px-4 py-3">{{ old('intro_fr', $profile->intro_fr) }}</textarea>
+                @error('intro_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+            </label>
+            @foreach ([['biography_fr', 'Biography (French)'], ['origin_fr', 'Origin (French)'], ['career_journey_fr', 'Career journey (French)']] as [$field, $label])
+                <label class="grid gap-2 text-sm font-bold lg:col-span-2">{{ $label }}
+                    <textarea name="{{ $field }}" rows="6" class="rounded-lg border border-neutral-300 px-4 py-3">{{ old($field, $profile->{$field}) }}</textarea>
+                    @error($field) <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+                </label>
+            @endforeach
             <label class="grid gap-2 text-sm font-bold">Hero image
                 <input type="file" name="hero_image" class="rounded-lg border border-neutral-300 px-4 py-3">
                 @error('hero_image') <span class="text-xs text-red-600">{{ $message }}</span> @enderror

@@ -16,8 +16,16 @@
             <label class="grid gap-2 text-sm font-bold">Category
                 <input name="category" value="{{ old('category', $image->category) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
             </label>
+            <label class="grid gap-2 text-sm font-bold">Category (French)
+                <input name="category_fr" value="{{ old('category_fr', $image->category_fr) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+                @error('category_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+            </label>
             <label class="grid gap-2 text-sm font-bold lg:col-span-2">Caption
                 <input name="caption" value="{{ old('caption', $image->caption) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+            </label>
+            <label class="grid gap-2 text-sm font-bold lg:col-span-2">Caption (French)
+                <input name="caption_fr" value="{{ old('caption_fr', $image->caption_fr) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+                @error('caption_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </label>
             <label class="grid gap-2 text-sm font-bold">Status
                 <select name="status" class="rounded-lg border border-neutral-300 px-4 py-3"><option value="active" @selected(old('status', $image->status) === 'active')>Active</option><option value="inactive" @selected(old('status', $image->status) === 'inactive')>Inactive</option></select>

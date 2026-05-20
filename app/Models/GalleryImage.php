@@ -2,18 +2,21 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLocalizedAttributes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class GalleryImage extends Model
 {
-    use SoftDeletes;
+    use HasLocalizedAttributes, SoftDeletes;
 
     protected $fillable = [
         'image',
         'caption',
+        'caption_fr',
         'category',
+        'category_fr',
         'status',
     ];
 

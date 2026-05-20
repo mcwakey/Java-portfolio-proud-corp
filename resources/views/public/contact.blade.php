@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', __('Contact').' | '.$profile->name)
+@section('title', __('Contact').' | '.$profile->localized('name'))
 
 @section('content')
     <section class="bg-neutral-950 px-4 py-14 sm:px-6 lg:px-8">

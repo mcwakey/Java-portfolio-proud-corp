@@ -10,7 +10,7 @@ class AdminGuest
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->check()) {
+        if (auth()->guard()->check()) {
             return redirect()->route('admin.dashboard');
         }
 

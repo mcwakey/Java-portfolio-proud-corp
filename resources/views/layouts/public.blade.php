@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', $profile->name.' | '.$profile->artistic_identity)</title>
-    <meta name="description" content="{{ $profile->intro }}">
+    <title>@yield('title', $profile->localized('name').' | '.$profile->localized('artistic_identity'))</title>
+    <meta name="description" content="{{ $profile->localized('intro') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
@@ -29,8 +29,8 @@
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 <span class="grid size-11 place-items-center rounded-full bg-lime-300 text-lg font-black text-neutral-950">JG</span>
                 <span>
-                    <span class="block text-sm font-black uppercase tracking-wide text-white">{{ $profile->name }}</span>
-                    <span class="block text-xs font-semibold uppercase text-fuchsia-300">{{ $profile->artistic_identity }}</span>
+                    <span class="block text-sm font-black uppercase tracking-wide text-white">{{ $profile->localized('name') }}</span>
+                    <span class="block text-xs font-semibold uppercase text-fuchsia-300">{{ $profile->localized('artistic_identity') }}</span>
                 </span>
             </a>
             <button type="button" class="rounded-full border border-white/15 px-3 py-2 text-sm font-bold text-white lg:hidden" x-on:click="open = ! open" aria-label="{{ __('Menu') }}">
@@ -68,8 +68,8 @@
     <footer class="border-t border-white/10 bg-black">
         <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
             <div>
-                <p class="text-2xl font-black uppercase text-white">{{ $profile->name }}</p>
-                <p class="mt-2 max-w-2xl text-sm leading-6 text-white/65">{{ $profile->intro }}</p>
+                <p class="text-2xl font-black uppercase text-white">{{ $profile->localized('name') }}</p>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-white/65">{{ $profile->localized('intro') }}</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 lg:justify-end">
                 @foreach ([['Instagram', $setting('instagram_url')], ['YouTube', $setting('youtube_url')], ['Spotify', $setting('spotify_url')], ['Apple Music', $setting('apple_music_url')], ['Facebook', $setting('facebook_url')]] as [$label, $url])
@@ -80,7 +80,7 @@
             </div>
         </div>
         <div class="border-t border-white/10 px-4 py-5 text-center text-xs font-semibold uppercase text-white/45">
-            &copy; {{ date('Y') }} {{ $profile->name }}. {{ $profile->artistic_identity }}.
+            &copy; {{ date('Y') }} {{ $profile->localized('name') }}. {{ $profile->localized('artistic_identity') }}.
         </div>
     </footer>
 </body>

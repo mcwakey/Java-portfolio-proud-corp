@@ -2,19 +2,30 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLocalizedAttributes;
 use Illuminate\Database\Eloquent\Model;
 
 class ArtistProfile extends Model
 {
+    use HasLocalizedAttributes;
+
     protected $fillable = [
         'name',
+        'name_fr',
         'artistic_identity',
+        'artistic_identity_fr',
         'intro',
+        'intro_fr',
         'biography',
+        'biography_fr',
         'origin',
+        'origin_fr',
         'career_journey',
+        'career_journey_fr',
         'artistic_style',
+        'artistic_style_fr',
         'visual_identity',
+        'visual_identity_fr',
         'hero_image',
         'portrait_image',
         'booking_email',

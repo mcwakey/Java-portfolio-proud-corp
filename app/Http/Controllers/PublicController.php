@@ -38,8 +38,13 @@ class PublicController extends Controller
 
     public function music(Request $request)
     {
+        $search = $request->string('search')->toString();
+
         $songs = Song::active()
-            ->when($request->filled('search'), fn ($query) => $query->where('title', 'like', '%'.$request->string('search')->toString().'%'))
+            ->when($request->filled('search'), fn ($query) => $query->where(function ($query) use ($search) {
+                $query->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('title_fr', 'like', '%'.$search.'%');
+            }))
             ->when($request->filled('type'), fn ($query) => $query->where('type', $request->string('type')->toString()))
             ->orderByDesc('is_featured')
             ->orderByDesc('year')
@@ -62,7 +67,7 @@ class PublicController extends Controller
 
         return view('public.videos', $this->withShared([
             'videos' => $videos,
-            'categories' => Video::active()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
+            'categories' => Video::active()->whereNotNull('category')->orderBy('category')->get(['category', 'category_fr'])->unique('category')->values(),
         ]));
     }
 
@@ -76,14 +81,19 @@ class PublicController extends Controller
 
         return view('public.gallery', $this->withShared([
             'images' => $images,
-            'categories' => GalleryImage::active()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
+            'categories' => GalleryImage::active()->whereNotNull('category')->orderBy('category')->get(['category', 'category_fr'])->unique('category')->values(),
         ]));
     }
 
     public function news(Request $request)
     {
+        $search = $request->string('search')->toString();
+
         $posts = NewsPost::published()
-            ->when($request->filled('search'), fn ($query) => $query->where('title', 'like', '%'.$request->string('search')->toString().'%'))
+            ->when($request->filled('search'), fn ($query) => $query->where(function ($query) use ($search) {
+                $query->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('title_fr', 'like', '%'.$search.'%');
+            }))
             ->latest('published_at')
             ->paginate(9)
             ->withQueryString();
@@ -127,7 +137,7 @@ class PublicController extends Controller
     {
         ContactMessage::create($request->validated());
 
-        return redirect()->route('contact')->with('success', 'Thank you. Your message has been sent.');
+        return redirect()->route('contact')->with('success', __('Thank you. Your message has been sent.'));
     }
 
     private function withShared(array $data = []): array

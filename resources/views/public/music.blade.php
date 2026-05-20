@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', __('Music').' | '.$profile->name)
+@section('title', __('Music').' | '.$profile->localized('name'))
 
 @section('content')
     <section class="bg-white px-4 py-14 text-neutral-950 sm:px-6 lg:px-8">
@@ -26,16 +26,16 @@
                 @forelse ($songs as $song)
                     @php $cover = $song->cover_image ? asset('storage/'.$song->cover_image) : 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80'; @endphp
                     <article class="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
-                        <img src="{{ $cover }}" alt="{{ $song->title }}" class="h-60 w-full object-cover">
+                        <img src="{{ $cover }}" alt="{{ $song->localized('title') }}" class="h-60 w-full object-cover">
                         <div class="p-5">
                             <div class="flex items-center justify-between gap-3">
-                                <p class="text-xs font-black uppercase text-neutral-500">{{ $song->type }} {{ $song->year }}</p>
+                                <p class="text-xs font-black uppercase text-neutral-500">{{ __(ucfirst($song->type)) }} {{ $song->year }}</p>
                                 @if ($song->is_featured)
                                     <span class="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-neutral-950">{{ __('Featured') }}</span>
                                 @endif
                             </div>
-                            <h2 class="mt-3 text-2xl font-black">{{ $song->title }}</h2>
-                            <p class="mt-3 line-clamp-3 text-sm leading-6 text-neutral-600">{{ $song->description }}</p>
+                            <h2 class="mt-3 text-2xl font-black">{{ $song->localized('title') }}</h2>
+                            <p class="mt-3 line-clamp-3 text-sm leading-6 text-neutral-600">{{ $song->localized('description') }}</p>
                             <div class="mt-5 flex flex-wrap gap-2">
                                 @foreach ([['YouTube', $song->youtube_link], ['Spotify', $song->spotify_link], ['Apple', $song->apple_music_link], ['Shazam', $song->shazam_link]] as [$label, $url])
                                     @if ($url)

@@ -13,6 +13,10 @@
                 <input name="title" value="{{ old('title', $song->title) }}" class="rounded-lg border border-neutral-300 px-4 py-3" required>
                 @error('title') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </label>
+            <label class="grid gap-2 text-sm font-bold">Title (French)
+                <input name="title_fr" value="{{ old('title_fr', $song->title_fr) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+                @error('title_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+            </label>
             <label class="grid gap-2 text-sm font-bold">Year
                 <input type="number" name="year" value="{{ old('year', $song->year) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
                 @error('year') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
@@ -33,6 +37,10 @@
             </label>
             <label class="grid gap-2 text-sm font-bold lg:col-span-2">Description
                 <textarea name="description" rows="5" class="rounded-lg border border-neutral-300 px-4 py-3">{{ old('description', $song->description) }}</textarea>
+            </label>
+            <label class="grid gap-2 text-sm font-bold lg:col-span-2">Description (French)
+                <textarea name="description_fr" rows="5" class="rounded-lg border border-neutral-300 px-4 py-3">{{ old('description_fr', $song->description_fr) }}</textarea>
+                @error('description_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </label>
             @foreach ([['youtube_link', 'YouTube link'], ['spotify_link', 'Spotify link'], ['apple_music_link', 'Apple Music link'], ['shazam_link', 'Shazam link']] as [$field, $label])
                 <label class="grid gap-2 text-sm font-bold">{{ $label }}

@@ -2,19 +2,23 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLocalizedAttributes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Filmography extends Model
 {
-    use SoftDeletes;
+    use HasLocalizedAttributes, SoftDeletes;
 
     protected $fillable = [
         'title',
+        'title_fr',
         'year',
         'role',
+        'role_fr',
         'description',
+        'description_fr',
         'poster_image',
         'status',
     ];

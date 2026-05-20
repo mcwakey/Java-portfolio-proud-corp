@@ -18,6 +18,7 @@ class NewsPostRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:190'],
+            'title_fr' => ['nullable', 'string', 'max:190'],
             'slug' => [
                 'nullable',
                 'string',
@@ -27,6 +28,7 @@ class NewsPostRequest extends FormRequest
             ],
             'featured_image' => ['nullable', 'image', 'max:4096'],
             'content' => ['required', 'string'],
+            'content_fr' => ['nullable', 'string'],
             'status' => ['required', Rule::in(['published', 'draft'])],
             'published_at' => ['nullable', 'date'],
         ];

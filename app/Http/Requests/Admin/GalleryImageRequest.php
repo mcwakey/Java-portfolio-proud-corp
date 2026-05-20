@@ -19,7 +19,9 @@ class GalleryImageRequest extends FormRequest
         return [
             'image' => $imageRules,
             'caption' => ['nullable', 'string', 'max:190'],
+            'caption_fr' => ['nullable', 'string', 'max:190'],
             'category' => ['nullable', 'string', 'max:120'],
+            'category_fr' => ['nullable', 'string', 'max:120'],
             'status' => ['required', Rule::in(['active', 'inactive'])],
         ];
     }

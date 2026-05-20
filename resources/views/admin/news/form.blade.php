@@ -13,6 +13,10 @@
                 <input name="title" value="{{ old('title', $newsPost->title) }}" class="rounded-lg border border-neutral-300 px-4 py-3" required>
                 @error('title') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </label>
+            <label class="grid gap-2 text-sm font-bold">Title (French)
+                <input name="title_fr" value="{{ old('title_fr', $newsPost->title_fr) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
+                @error('title_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+            </label>
             <label class="grid gap-2 text-sm font-bold">Slug
                 <input name="slug" value="{{ old('slug', $newsPost->slug) }}" class="rounded-lg border border-neutral-300 px-4 py-3">
                 @error('slug') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
@@ -30,6 +34,10 @@
             <label class="grid gap-2 text-sm font-bold lg:col-span-2">Content
                 <textarea name="content" rows="14" class="rounded-lg border border-neutral-300 px-4 py-3" required>{{ old('content', $newsPost->content) }}</textarea>
                 @error('content') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
+            </label>
+            <label class="grid gap-2 text-sm font-bold lg:col-span-2">Content (French)
+                <textarea name="content_fr" rows="14" class="rounded-lg border border-neutral-300 px-4 py-3">{{ old('content_fr', $newsPost->content_fr) }}</textarea>
+                @error('content_fr') <span class="text-xs text-red-600">{{ $message }}</span> @enderror
             </label>
         </div>
         <button class="mt-6 rounded-full bg-neutral-950 px-6 py-3 text-sm font-black uppercase text-white">Save Post</button>

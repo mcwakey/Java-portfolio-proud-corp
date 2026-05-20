@@ -2,20 +2,23 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasLocalizedAttributes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Song extends Model
 {
-    use SoftDeletes;
+    use HasLocalizedAttributes, SoftDeletes;
 
     protected $fillable = [
         'type',
         'title',
+        'title_fr',
         'year',
         'cover_image',
         'description',
+        'description_fr',
         'youtube_link',
         'spotify_link',
         'apple_music_link',

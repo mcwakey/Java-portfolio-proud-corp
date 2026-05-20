@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,6 +18,7 @@ class SetLocale
         }
 
         app()->setLocale($locale);
+    Carbon::setLocale($locale);
 
         return $next($request);
     }
