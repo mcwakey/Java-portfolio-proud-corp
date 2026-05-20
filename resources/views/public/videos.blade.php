@@ -1,23 +1,23 @@
 @extends('layouts.public')
 
-@section('title', 'Videos | '.$profile->name)
+@section('title', __('Videos').' | '.$profile->name)
 
 @section('content')
     <section class="bg-neutral-950 px-4 py-14 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-7xl">
             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-sm font-black uppercase text-lime-300">Videos</p>
-                    <h1 class="mt-2 text-4xl font-black uppercase sm:text-6xl">Watch</h1>
+                    <p class="text-sm font-black uppercase text-lime-300">{{ __('Videos') }}</p>
+                    <h1 class="mt-2 text-4xl font-black uppercase sm:text-6xl">{{ __('Watch') }}</h1>
                 </div>
                 <form method="GET" class="flex gap-3">
                     <select name="category" class="rounded-full border border-white/20 bg-white px-4 py-3 text-sm font-semibold text-neutral-950">
-                        <option value="">All categories</option>
+                        <option value="">{{ __('All categories') }}</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-full bg-lime-300 px-5 py-3 text-sm font-black uppercase text-neutral-950">Filter</button>
+                    <button class="rounded-full bg-lime-300 px-5 py-3 text-sm font-black uppercase text-neutral-950">{{ __('Filter') }}</button>
                 </form>
             </div>
 
@@ -32,7 +32,7 @@
                         </div>
                     </article>
                 @empty
-                    <p class="rounded-lg border border-white/10 p-6 text-white/55">Videos will appear here soon.</p>
+                    <p class="rounded-lg border border-white/10 p-6 text-white/55">{{ __('Videos will appear here soon.') }}</p>
                 @endforelse
             </div>
 

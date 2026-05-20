@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $profile->name.' | Official Portfolio')
+@section('title', $profile->name.' | '.__('Official Portfolio'))
 
 @section('content')
     @php
@@ -17,9 +17,9 @@
                 <h1 class="text-5xl font-black uppercase leading-none text-white sm:text-7xl lg:text-8xl">{{ $profile->name }}</h1>
                 <p class="mt-6 max-w-2xl text-lg font-medium leading-8 text-white/80 sm:text-xl">{{ $profile->intro }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('music') }}" class="rounded-full bg-fuchsia-500 px-6 py-3 text-sm font-black uppercase text-white shadow-lg shadow-fuchsia-950/40 transition hover:bg-fuchsia-400">Listen Now</a>
-                    <a href="{{ route('contact') }}" class="rounded-full bg-lime-300 px-6 py-3 text-sm font-black uppercase text-neutral-950 transition hover:bg-lime-200">Book Artist</a>
-                    <a href="{{ route('contact') }}" class="rounded-full border border-white/30 px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-white hover:text-neutral-950">Contact</a>
+                    <a href="{{ route('music') }}" class="rounded-full bg-fuchsia-500 px-6 py-3 text-sm font-black uppercase text-white shadow-lg shadow-fuchsia-950/40 transition hover:bg-fuchsia-400">{{ __('Listen Now') }}</a>
+                    <a href="{{ route('contact') }}" class="rounded-full bg-lime-300 px-6 py-3 text-sm font-black uppercase text-neutral-950 transition hover:bg-lime-200">{{ __('Book Artist') }}</a>
+                    <a href="{{ route('contact') }}" class="rounded-full border border-white/30 px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-white hover:text-neutral-950">{{ __('Contact') }}</a>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div class="overflow-hidden rounded-lg border border-white/10 bg-white/5">
                 <img src="{{ $songCover }}" alt="{{ $featuredSong?->title ?? 'Featured song' }}" class="h-80 w-full object-cover">
                 <div class="p-6">
-                    <p class="text-sm font-black uppercase text-lime-300">Featured Song</p>
+                    <p class="text-sm font-black uppercase text-lime-300">{{ __('Featured Song') }}</p>
                     <h2 class="mt-2 text-3xl font-black text-white">{{ $featuredSong?->title ?? 'LAGAGAMIZIK' }}</h2>
                     <p class="mt-2 text-white/60">{{ $featuredSong?->year }} {{ $featuredSong?->description }}</p>
                     @if ($featuredSong)
@@ -48,15 +48,15 @@
             <div class="rounded-lg border border-white/10 bg-white/5 p-4">
                 <div class="mb-4 flex items-center justify-between gap-4">
                     <div>
-                        <p class="text-sm font-black uppercase text-fuchsia-300">Featured Video</p>
+                        <p class="text-sm font-black uppercase text-fuchsia-300">{{ __('Featured Video') }}</p>
                         <h2 class="text-2xl font-black text-white">{{ $featuredVideo?->title ?? 'Java Cristal Gaga' }}</h2>
                     </div>
-                    <a href="{{ route('videos') }}" class="text-sm font-black uppercase text-lime-300">More Videos</a>
+                    <a href="{{ route('videos') }}" class="text-sm font-black uppercase text-lime-300">{{ __('More Videos') }}</a>
                 </div>
                 @if ($featuredVideo?->embed_url)
                     <iframe class="aspect-video w-full rounded-md" src="{{ $featuredVideo->embed_url }}" title="{{ $featuredVideo->title }}" allowfullscreen></iframe>
                 @else
-                    <div class="grid aspect-video place-items-center rounded-md bg-neutral-900 text-white/50">Video coming soon</div>
+                    <div class="grid aspect-video place-items-center rounded-md bg-neutral-900 text-white/50">{{ __('Video coming soon') }}</div>
                 @endif
             </div>
         </div>
@@ -65,8 +65,8 @@
     <section class="bg-white px-4 py-16 text-neutral-950 sm:px-6 lg:px-8">
         <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-3">
             <div>
-                <p class="text-sm font-black uppercase text-fuchsia-600">Latest News</p>
-                <h2 class="mt-2 text-3xl font-black">Studio, stage, and screen</h2>
+                <p class="text-sm font-black uppercase text-fuchsia-600">{{ __('Latest News') }}</p>
+                <h2 class="mt-2 text-3xl font-black">{{ __('Studio, stage, and screen') }}</h2>
             </div>
             <div class="grid gap-4 lg:col-span-2">
                 @forelse ($latestNews as $post)
@@ -75,7 +75,7 @@
                         <h3 class="mt-2 text-xl font-black">{{ $post->title }}</h3>
                     </a>
                 @empty
-                    <p class="rounded-lg border border-neutral-200 p-5 text-neutral-500">News updates will appear here.</p>
+                    <p class="rounded-lg border border-neutral-200 p-5 text-neutral-500">{{ __('News updates will appear here.') }}</p>
                 @endforelse
             </div>
         </div>

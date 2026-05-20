@@ -1,24 +1,24 @@
 @extends('layouts.public')
 
-@section('title', 'Music | '.$profile->name)
+@section('title', __('Music').' | '.$profile->name)
 
 @section('content')
     <section class="bg-white px-4 py-14 text-neutral-950 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-7xl">
             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-sm font-black uppercase text-fuchsia-600">Music</p>
-                    <h1 class="mt-2 text-4xl font-black uppercase sm:text-6xl">Songs and Projects</h1>
+                    <p class="text-sm font-black uppercase text-fuchsia-600">{{ __('Music') }}</p>
+                    <h1 class="mt-2 text-4xl font-black uppercase sm:text-6xl">{{ __('Songs and Projects') }}</h1>
                 </div>
                 <form class="flex flex-col gap-3 sm:flex-row" method="GET">
-                    <input name="search" value="{{ request('search') }}" class="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold" placeholder="Search title">
+                    <input name="search" value="{{ request('search') }}" class="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold" placeholder="{{ __('Search title') }}">
                     <select name="type" class="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold">
-                        <option value="">All types</option>
-                        @foreach (['song' => 'Songs', 'album' => 'Albums', 'project' => 'Projects'] as $value => $label)
+                        <option value="">{{ __('All types') }}</option>
+                        @foreach (['song' => __('Songs'), 'album' => __('Albums'), 'project' => __('Projects')] as $value => $label)
                             <option value="{{ $value }}" @selected(request('type') === $value)>{{ $label }}</option>
                         @endforeach
                     </select>
-                    <button class="rounded-full bg-neutral-950 px-5 py-3 text-sm font-black uppercase text-white">Filter</button>
+                    <button class="rounded-full bg-neutral-950 px-5 py-3 text-sm font-black uppercase text-white">{{ __('Filter') }}</button>
                 </form>
             </div>
 
@@ -31,7 +31,7 @@
                             <div class="flex items-center justify-between gap-3">
                                 <p class="text-xs font-black uppercase text-neutral-500">{{ $song->type }} {{ $song->year }}</p>
                                 @if ($song->is_featured)
-                                    <span class="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-neutral-950">Featured</span>
+                                    <span class="rounded-full bg-lime-300 px-3 py-1 text-xs font-black text-neutral-950">{{ __('Featured') }}</span>
                                 @endif
                             </div>
                             <h2 class="mt-3 text-2xl font-black">{{ $song->title }}</h2>
@@ -46,7 +46,7 @@
                         </div>
                     </article>
                 @empty
-                    <p class="rounded-lg border border-neutral-200 p-6 text-neutral-500">Music will appear here soon.</p>
+                    <p class="rounded-lg border border-neutral-200 p-6 text-neutral-500">{{ __('Music will appear here soon.') }}</p>
                 @endforelse
             </div>
 

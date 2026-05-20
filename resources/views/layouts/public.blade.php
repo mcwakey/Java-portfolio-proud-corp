@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,15 +11,15 @@
 <body class="bg-neutral-950 text-white antialiased">
     @php
         $navItems = [
-            ['label' => 'Home', 'route' => 'home'],
-            ['label' => 'About', 'route' => 'about'],
-            ['label' => 'Music', 'route' => 'music'],
-            ['label' => 'Videos', 'route' => 'videos'],
-            ['label' => 'Gallery', 'route' => 'gallery'],
-            ['label' => 'News', 'route' => 'news.index'],
-            ['label' => 'Filmography', 'route' => 'filmography'],
-            ['label' => 'Events', 'route' => 'events'],
-            ['label' => 'Contact', 'route' => 'contact'],
+            ['label' => __('Home'), 'route' => 'home'],
+            ['label' => __('About'), 'route' => 'about'],
+            ['label' => __('Music'), 'route' => 'music'],
+            ['label' => __('Videos'), 'route' => 'videos'],
+            ['label' => __('Gallery'), 'route' => 'gallery'],
+            ['label' => __('News'), 'route' => 'news.index'],
+            ['label' => __('Filmography'), 'route' => 'filmography'],
+            ['label' => __('Events'), 'route' => 'events'],
+            ['label' => __('Contact'), 'route' => 'contact'],
         ];
         $setting = fn (string $key, ?string $fallback = null) => $settings->get($key) ?: data_get($profile, $key) ?: $fallback;
     @endphp
@@ -33,8 +33,8 @@
                     <span class="block text-xs font-semibold uppercase text-fuchsia-300">{{ $profile->artistic_identity }}</span>
                 </span>
             </a>
-            <button type="button" class="rounded-full border border-white/15 px-3 py-2 text-sm font-bold text-white lg:hidden" x-on:click="open = ! open" aria-label="Toggle navigation">
-                Menu
+            <button type="button" class="rounded-full border border-white/15 px-3 py-2 text-sm font-bold text-white lg:hidden" x-on:click="open = ! open" aria-label="{{ __('Menu') }}">
+                {{ __('Menu') }}
             </button>
             <nav class="hidden items-center gap-1 lg:flex">
                 @foreach ($navItems as $item)
@@ -42,6 +42,10 @@
                         {{ $item['label'] }}
                     </a>
                 @endforeach
+                <div class="ml-2 flex items-center gap-1 border-l border-white/15 pl-3">
+                    <a href="{{ route('lang.switch', 'en') }}" class="rounded-full px-3 py-1.5 text-xs font-black uppercase transition {{ app()->getLocale() === 'en' ? 'bg-white text-neutral-950' : 'text-white/55 hover:text-white' }}">EN</a>
+                    <a href="{{ route('lang.switch', 'fr') }}" class="rounded-full px-3 py-1.5 text-xs font-black uppercase transition {{ app()->getLocale() === 'fr' ? 'bg-white text-neutral-950' : 'text-white/55 hover:text-white' }}">FR</a>
+                </div>
             </nav>
         </div>
         <nav class="grid gap-2 border-t border-white/10 px-4 py-4 lg:hidden" x-show="open" x-transition>
@@ -50,6 +54,10 @@
                     {{ $item['label'] }}
                 </a>
             @endforeach
+            <div class="flex gap-2 pt-1">
+                <a href="{{ route('lang.switch', 'en') }}" class="rounded-full px-4 py-2 text-sm font-black uppercase {{ app()->getLocale() === 'en' ? 'bg-white text-neutral-950' : 'bg-white/5 text-white' }}">EN</a>
+                <a href="{{ route('lang.switch', 'fr') }}" class="rounded-full px-4 py-2 text-sm font-black uppercase {{ app()->getLocale() === 'fr' ? 'bg-white text-neutral-950' : 'bg-white/5 text-white' }}">FR</a>
+            </div>
         </nav>
     </header>
 

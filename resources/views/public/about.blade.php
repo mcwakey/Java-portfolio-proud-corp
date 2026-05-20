@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'About | '.$profile->name)
+@section('title', __('About').' | '.$profile->name)
 
 @section('content')
     @php
@@ -10,7 +10,7 @@
         <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
             <img src="{{ $portrait }}" alt="{{ $profile->name }} portrait" class="h-[520px] w-full rounded-lg object-cover">
             <div>
-                <p class="text-sm font-black uppercase text-fuchsia-600">About</p>
+                <p class="text-sm font-black uppercase text-fuchsia-600">{{ __('About') }}</p>
                 <h1 class="mt-3 text-4xl font-black uppercase sm:text-6xl">{{ $profile->name }}</h1>
                 <p class="mt-6 text-lg leading-8 text-neutral-700">{{ $profile->biography }}</p>
             </div>
@@ -20,19 +20,19 @@
     <section class="bg-neutral-950 px-4 py-16 sm:px-6 lg:px-8">
         <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
             <article class="rounded-lg border border-white/10 bg-white/5 p-6">
-                <p class="text-sm font-black uppercase text-lime-300">Origin</p>
+                <p class="text-sm font-black uppercase text-lime-300">{{ __('Origin') }}</p>
                 <p class="mt-4 leading-7 text-white/75">{{ $profile->origin }}</p>
             </article>
             <article class="rounded-lg border border-white/10 bg-white/5 p-6">
-                <p class="text-sm font-black uppercase text-fuchsia-300">Career Journey</p>
+                <p class="text-sm font-black uppercase text-fuchsia-300">{{ __('Career Journey') }}</p>
                 <p class="mt-4 leading-7 text-white/75">{{ $profile->career_journey }}</p>
             </article>
             <article class="rounded-lg border border-white/10 bg-white/5 p-6">
-                <p class="text-sm font-black uppercase text-amber-300">Artistic Style</p>
+                <p class="text-sm font-black uppercase text-amber-300">{{ __('Artistic Style') }}</p>
                 <p class="mt-4 text-2xl font-black text-white">{{ $profile->artistic_style }}</p>
             </article>
             <article class="rounded-lg border border-white/10 bg-white/5 p-6">
-                <p class="text-sm font-black uppercase text-cyan-300">Visual Identity</p>
+                <p class="text-sm font-black uppercase text-cyan-300">{{ __('Visual Identity') }}</p>
                 <p class="mt-4 text-2xl font-black text-white">{{ $profile->visual_identity }}</p>
             </article>
         </div>

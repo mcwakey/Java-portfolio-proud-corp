@@ -15,6 +15,14 @@ use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
+
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'fr'])) {
+        session(['locale' => $locale]);
+    }
+    return back();
+})->name('lang.switch');
+
 Route::get('/about', [PublicController::class, 'about'])->name('about');
 Route::get('/music', [PublicController::class, 'music'])->name('music');
 Route::get('/videos', [PublicController::class, 'videos'])->name('videos');
