@@ -1,0 +1,10 @@
+@extends('layouts.admin')
+
+@section('title', 'Events')
+@section('header', 'Events')
+
+@section('content')
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><form method="GET" class="flex flex-wrap gap-3"><input name="search" value="{{ request('search') }}" placeholder="Search title" class="rounded-lg border border-neutral-300 px-4 py-3 text-sm"><select name="status" class="rounded-lg border border-neutral-300 px-4 py-3 text-sm"><option value="">All status</option><option value="upcoming" @selected(request('status') === 'upcoming')>Upcoming</option><option value="past" @selected(request('status') === 'past')>Past</option></select><button class="rounded-lg bg-neutral-950 px-5 py-3 text-sm font-black uppercase text-white">Filter</button></form><a href="{{ route('admin.events.create') }}" class="rounded-lg bg-fuchsia-600 px-5 py-3 text-sm font-black uppercase text-white">Add Event</a></div>
+    <div class="overflow-x-auto rounded-lg bg-white shadow-sm ring-1 ring-neutral-200"><table class="min-w-full divide-y divide-neutral-200 text-sm"><thead class="bg-neutral-50 text-left text-xs font-black uppercase text-neutral-500"><tr><th class="px-4 py-3">Title</th><th class="px-4 py-3">Date</th><th class="px-4 py-3">Location</th><th class="px-4 py-3">Status</th><th class="px-4 py-3"></th></tr></thead><tbody class="divide-y divide-neutral-100">@foreach ($events as $event)<tr><td class="px-4 py-4 font-bold">{{ $event->title }}</td><td class="px-4 py-4">{{ $event->date?->format('M d, Y') }}</td><td class="px-4 py-4">{{ $event->location }}</td><td class="px-4 py-4">{{ ucfirst($event->status) }}</td><td class="px-4 py-4 text-right"><a href="{{ route('admin.events.edit', $event) }}" class="font-black text-fuchsia-700">Edit</a><form method="POST" action="{{ route('admin.events.destroy', $event) }}" class="ml-4 inline" onsubmit="return confirm('Delete this event?')">@csrf @method('DELETE')<button class="font-black text-red-600">Delete</button></form></td></tr>@endforeach</tbody></table></div>
+    <div class="mt-6">{{ $events->links() }}</div>
+@endsection
